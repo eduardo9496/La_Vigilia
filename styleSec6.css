@@ -1,0 +1,910 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+@font-face {
+    font-family: 'MiFuente';
+    src: url('fonts/Quattrocento-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MiFuente';
+    src: url('fonts/Quattrocento-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+body {
+    display: flex;
+    font-family: 'MiFuente', sans-serif;
+    height: 96vh;
+    background-image: url("image/fondoPantallas.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+body.fade-in {
+    animation: fadeIn 1.8s forwards;
+}
+
+body.fade-out {
+    animation: fadeOut 1.8s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Scrollbar para Chrome, Edge, Brave, Safari */
+::-webkit-scrollbar {
+    width: 12px;
+    /* grosor de la barra */
+}
+
+/* Track con fondo negro */
+::-webkit-scrollbar-track {
+    background: rgb(0, 0, 0);
+    /* negro semi-transparente */
+    border-radius: 8px;
+}
+
+/* Thumb visible */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0ff, #00f);
+    /* degradado futurista */
+    border-radius: 10px;
+    box-shadow: 0 0 10px #0ff, 0 0 20px #00f;
+}
+
+/* Hover sobre la barra */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0ff, #0f0);
+    box-shadow: 0 0 15px #0ff, 0 0 25px #0f0;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #0ff rgba(0, 0, 0);
+    /* thumb visible, track negro */
+}
+
+
+img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    cursor: default;
+    outline: none;
+}
+
+.sidebar {
+    position: fixed;
+    top: 40px;
+}
+
+.sidebar .logo {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar .nav-links {
+    list-style: none;
+    width: 100%;
+}
+
+.sidebar .nav-links li {
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* Zig-zag: alterna margen izquierdo */
+.sidebar .nav-links li:nth-child(odd) a img {
+    margin-left: 0px;
+}
+
+.sidebar .nav-links li:nth-child(even) a img {
+    margin-left: 90px;
+    /* desplazamiento hacia la derecha */
+}
+
+/* Botones con transición */
+.sidebar .nav-links a img {
+    width: 70px;
+    height: 70px;
+    transition: transform 0.3s, margin-left 0.3s;
+}
+
+/* Hover: escala y mantiene zig-zag */
+.sidebar .nav-links a img:hover {
+    transform: scale(1.2);
+}
+
+.content {
+    margin-left: 80px;
+    padding: 20px;
+}
+
+.logo img {
+    margin: 4px;
+    width: 90px;
+    height: auto;
+}
+
+.anuncio1 img {
+    position: absolute;
+    left: 200px;
+    width: 600px;
+    height: 450px;
+}
+
+.anuncio2 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 860px;
+}
+
+.anuncio3 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 200px;
+    top: 500px;
+}
+
+.anuncio4 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 200px;
+    top: 980px;
+}
+
+.anuncio5 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 860px;
+    top: 980px;
+}
+
+.anuncio6 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 200px;
+    top: 1460px;
+}
+
+.anuncio7 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 880px;
+    top: 500px;
+}
+
+.anuncio8 img {
+    position: absolute;
+    width: 600px;
+    height: 450px;
+    left: 880px;
+    top: 1460px;
+}
+
+
+.texto_card1 img {
+    position: absolute;
+    width: 550px;
+    height: 300px;
+    left: 220px;
+    top: 40px;
+
+}
+
+.texto_card2 img {
+    position: absolute;
+    width: 550px;
+    height: 300px;
+    left: 880px;
+    top: 40px;
+}
+
+
+.texto_card3 img {
+    position: absolute;
+    width: 550px;
+    height: 290px;
+    left: 220px;
+    top: 520px;
+}
+
+.texto_card4 img {
+    position: absolute;
+    width: 550px;
+    height: 290px;
+    left: 220px;
+    top: 1005px;
+}
+
+.texto_card5 img {
+    position: absolute;
+    width: 550px;
+    height: 290px;
+    left: 880px;
+    top: 1005px;
+}
+
+.texto_card6 img {
+    position: absolute;
+    width: 550px;
+    height: 290px;
+    left: 220px;
+    top: 1480px;
+}
+
+
+
+.titulo_card1 h1 {
+    position: absolute;
+    left: 220px;
+    top: 290px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 1;
+}
+
+.texto_card1 p {
+    position: absolute;
+    left: 220px;
+    top: 340px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+}
+
+.titulo_card2 h1 {
+    position: absolute;
+    left: 880px;
+    top: 290px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 2;
+}
+
+.texto_card2 p {
+    position: absolute;
+    left: 880px;
+    top: 340px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+}
+
+.titulo_card3 h1 {
+    position: absolute;
+    left: 220px;
+    top: 750px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 3;
+}
+
+.texto_card3 p {
+    position: absolute;
+    left: 220px;
+    top: 820px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+}
+
+.titulo_card4 h1 {
+    position: absolute;
+    left: 220px;
+    top: 1240px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 4;
+}
+
+.texto_card4 p {
+    position: absolute;
+    left: 220px;
+    top: 1300px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+}
+
+.titulo_card5 h1 {
+    position: absolute;
+    left: 880px;
+    top: 1240px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 5;
+}
+
+.texto_card5 p {
+    position: absolute;
+    left: 880px;
+    top: 1300px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+}
+
+.titulo_card6 h1 {
+    position: absolute;
+    left: 220px;
+    top: 1710px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 6;
+}
+
+.texto_card6 p {
+    position: absolute;
+    left: 220px;
+    top: 1775px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+}
+
+.titulo_card7 h1 {
+    position: absolute;
+    left: 1030px;
+    top: 650px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 6;
+}
+
+.texto_card7 p {
+    position: absolute;
+    left: 900px;
+    top: 700px;
+    width: 550px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+    z-index: 7;
+}
+
+.titulo_card8 h1 {
+    position: absolute;
+    left: 1080px;
+    top: 1580px;
+    font-family: 'MiFuente', monospace;
+    font-size: 32px;
+    color: white;
+    z-index: 6;
+}
+
+.texto_card8 p {
+    position: absolute;
+    left: 1040px;
+    top: 1630px;
+    width: 350px;
+    font-family: 'MiFuente', monospace;
+    font-size: 18px;
+    color: white;
+    text-align: justify;
+    line-height: 1.4;
+    z-index: 7;
+}
+
+.boton1 img {
+    position: absolute;
+    width: 200px;
+    height: 70px;
+    left: 1080px;
+    top: 1670px;
+}
+
+.boton2 img {
+    position: absolute;
+    width: 200px;
+    height: 70px;
+    left: 1080px;
+    top: 1745px;
+}
+
+.boton3 img {
+    position: absolute;
+    width: 200px;
+    height: 70px;
+    left: 1080px;
+    top: 1820px;
+}
+
+.botondomo img {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    left: 1120px;
+    top: 760px;
+}
+
+
+
+
+@media (max-width: 500px) {
+
+    .logo img {
+        position: absolute;
+        width: 60px;
+        height: auto;
+        left: 40px;
+        top: 30px;
+    }
+
+    .anuncio1 img {
+        position: absolute;
+        left: 10px;
+        width: 95%;
+        height: 500px;
+    }
+
+    .anuncio2 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 550px;
+    }
+
+    .anuncio3 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 1090px;
+    }
+
+    .anuncio4 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 1630px;
+    }
+
+    .anuncio5 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 2180px;
+    }
+
+    .anuncio6 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 2720px;
+    }
+
+    .anuncio7 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 3260px;
+    }
+
+    .anuncio8 img {
+        position: absolute;
+        width: 95%;
+        height: 500px;
+        left: 10px;
+        top: 3798px;
+    }
+
+    .texto_card1 img {
+        position: absolute;
+        width: 350px;
+        height: 300px;
+        left: 30px;
+
+    }
+
+    .texto_card2 img {
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        left: 30px;
+        padding-top: 30px;
+    }
+
+
+    .texto_card3 img {
+        position: absolute;
+        width: 360px;
+        height: 350px;
+        left: 30px;
+        padding-top: 40px;
+    }
+
+    .texto_card4 img {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        left: 30px;
+        padding-top: 40px;
+    }
+
+    .texto_card5 img {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        left: 30px;
+        padding-top: 40px;
+    }
+
+    .texto_card6 img {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        left: 30px;
+        padding-top: 40px;
+    }
+
+
+    .titulo_card1 h1 {
+        position: absolute;
+        left: 30px;
+        top: 290px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card1 p {
+        position: absolute;
+        left: 30px;
+        top: 360px;
+        width: 340px;
+        font-family: 'MiFuente', monospace;
+        font-size: 16px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card2 h1 {
+        position: absolute;
+        left: 30px;
+        top: 850px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card2 p {
+        position: absolute;
+        left: 30px;
+        top: 920px;
+        width: 350px;
+        font-family: 'MiFuente', monospace;
+        font-size: 16px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card3 h1 {
+        position: absolute;
+        left: 30px;
+        top: 1380px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card3 p {
+        position: absolute;
+        left: 30px;
+        top: 1460px;
+        width: 350px;
+        font-family: 'MiFuente', monospace;
+        font-size: 16px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card4 h1 {
+        position: absolute;
+        left: 30px;
+        top: 1920px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card4 p {
+        position: absolute;
+        left: 30px;
+        top: 2000px;
+        width: 350px;
+        font-family: 'MiFuente', monospace;
+        font-size: 18px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card5 h1 {
+        position: absolute;
+        left: 30px;
+        top: 2458px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card5 p {
+        position: absolute;
+        left: 30px;
+        top: 2550px;
+        width: 350px;
+        font-family: 'MiFuente', monospace;
+        font-size: 16px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card6 h1 {
+        position: absolute;
+        left: 30px;
+        top: 3010px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card6 p {
+        position: absolute;
+        left: 24px;
+        top: 3080px;
+        width: 350px;
+        font-family: 'MiFuente', monospace;
+        font-size: 18px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card7 h1 {
+        position: absolute;
+        left: 90px;
+        top: 3410px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card7 p {
+        position: absolute;
+        left: 60px;
+        top: 3480px;
+        width: 280px;
+        font-family: 'MiFuente', monospace;
+        font-size: 18px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .titulo_card8 h1 {
+        position: absolute;
+        left: 120px;
+        top: 3860px;
+        font-family: 'MiFuente', monospace;
+        font-size: 24px;
+        color: white;
+    }
+
+    .texto_card8 p {
+        position: absolute;
+        left: 70px;
+        top: 3900px;
+        width: 280px;
+        font-family: 'MiFuente', monospace;
+        font-size: 18px;
+        color: white;
+        text-align: justify;
+        line-height: 1.4;
+    }
+
+    .boton1 img {
+        position: absolute;
+        width: 200px;
+        height: 70px;
+        left: 100px;
+        top: 3970px;
+    }
+
+    .boton2 img {
+        position: absolute;
+        width: 200px;
+        height: 70px;
+        left: 100px;
+        top: 4050px;
+    }
+
+    .boton3 img {
+        position: absolute;
+        width: 200px;
+        height: 70px;
+        left: 100px;
+        top: 4130px;
+    }
+
+    .botondomo img {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        left: 160px;
+        top: 3600px;
+    }
+
+}
+
+
+
+/* Botón hamburguesa (solo móvil) */
+.menu-toggle {
+    display: none;
+    /* oculto en desktop */
+    position: fixed;
+    bottom: 20px;
+    left: 40px;
+    background: transparent;
+    /* sin fondo */
+    border: none;
+    cursor: pointer;
+    z-index: 2000;
+    padding: 0;
+    width: 60px;
+    height: 60px;
+}
+
+/* Imagen dentro del botón */
+.menu-toggle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    /* evita que la imagen bloquee el click */
+}
+
+/* Menú móvil (barra oculta al inicio) */
+.mobile-nav {
+    display: none;
+    /* oculto en desktop */
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.825);
+    transform: translateY(100%);
+    transition: transform 0.4s ease-in-out;
+    z-index: 1500;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.mobile-nav.active {
+    transform: translateY(0);
+    /* desliza hacia arriba */
+}
+
+.mobile-nav .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* separación general entre botones */
+    padding-left: 0px;
+
+    /* desplazamiento desde el borde izquierdo */
+    align-items: flex-start;
+    /* alinea todos los botones a la izquierda */
+}
+
+/* Reducir espacio arriba del primer botón y abajo del último */
+.mobile-nav .nav-links li:first-child {
+    margin-top: 5px;
+    /* reduce espacio superior */
+}
+
+.mobile-nav .nav-links li:last-child {
+    margin-bottom: 5px;
+    /* reduce espacio inferior */
+}
+
+/* Ajuste general para los botones */
+.mobile-nav .nav-links a img {
+    width: 50px;
+    height: 50px;
+    margin: 20px -100px -150px;
+}
+
+
+
+/* 🔥 Solo mostrar en pantallas chicas */
+@media (max-width: 500px) {
+    .sidebar {
+        display: none;
+    }
+
+    /* oculta sidebar fija */
+    .menu-toggle {
+        display: block;
+    }
+
+    .mobile-nav {
+        display: block;
+    }
+}
